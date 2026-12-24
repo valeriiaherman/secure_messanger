@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h2></h2>
+<nav>
+    <a href="/search_friends">Пошук друзів</a>
+    <a href="/my_friends">Мої друзі</a>
+    <a href="/friend_requests">Запити на дружбу</a>
+    <a href="/new_messages">Нові повідомлення</a>
+    <a href="/logout">Вихід</a>
+</nav>
+    {%for name in data%}
+        <div>
+            <p>{{name}}</p>
+            <a href="/create_message/{{name}}">Написати повідомлення</a>
+        </div>
+    {%endfor%}
+</body>
+</html>

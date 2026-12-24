@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головна — PulseChat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Верхня панель із профілем користувача -->
+        <header class="topbar">
+            <div class="user-profile">
+                <div class="avatar">{{ username[0] | upper }}</div>
+                <div>
+                    <span class="badge-online">● Онлайн</span>
+                    <h1>Вітаємо, {{ username }}!</h1>
+                    <p class="subtitle">Твій простір для спілкування з друзями</p>
+                </div>
+            </div>
+
+            <a href="/logout" class="btn-logout">Вийти</a>
+        </header>
+
+        <!-- Повідомлення flash (якщо є) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Сітка швидких дій у вигляді карток -->
+        <main class="grid-menu">
+            <a href="/search_friends" class="menu-card">
+                <span class="card-icon">🔎</span>
+                <h2>Пошук друзів</h2>
+                <p>Знайди знайомих за нікнеймом та надішли запит.</p>
+            </a>
+
+            <a href="/my_friends" class="menu-card">
+                <span class="card-icon">👥</span>
+                <h2>Мої друзі</h2>
+                <p>Переглянь список друзів та відкрий чат.</p>
+            </a>
+
+            <a href="/friend_requests" class="menu-card">
+                <div class="card-top">
+                    <span class="card-icon">🤝</span>
+                    {% if requests_count %}
+                        <span class="counter">{{ requests_count }}</span>
+                    {% endif %}
+                </div>
+                <h2>Запити на дружбу</h2>
+                <p>Приймай або відхиляй вхідні заявки.</p>
+            </a>
+
+            <a href="/new_messages" class="menu-card card-accent">
+                <div class="card-top">
+                    <span class="card-icon">💬</span>
+                    {% if unread_count %}
+                        <span class="counter counter-hot">{{ unread_count }}</span>
+                    {% endif %}
+                </div>
+                <h2>Нові повідомлення</h2>
+                <p>Прочитай свіжі повідомлення від друзів.</p>
+            </a>
+        </main>
+    </div>
+</body>
+</html>
